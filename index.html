@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff3f5">
+    <title>Облачко — погода</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+        <header class="header">
+            <a class="brand" href="./">
+                <svg viewBox="0 0 56 40" width="56" height="40">
+                    <path d="M13 34C1 34 0 17 12 15 13 1 36 0 40 14c17-1 20 20 5 20Z"
+                          fill="#fff" stroke="#b45e7d" stroke-width="2"/>
+                    <circle cx="21" cy="23" r="1.7" fill="#87445e"/>
+                    <circle cx="35" cy="23" r="1.7" fill="#87445e"/>
+                    <path d="M25 25q3 4 6 0"
+                          fill="none" stroke="#87445e"
+                          stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse cx="16" cy="27" rx="3" ry="2" fill="#f2a6b8"/>
+                    <ellipse cx="40" cy="27" rx="3" ry="2" fill="#f2a6b8"/>
+                </svg>
+                <span>облачко<span class="brand-dot">.</span></span>
+            </a>
+
+            <button id="refresh" class="secondary refresh" disabled>
+                ↻ Обновить
+            </button>
+        </header>
+
+        <div class="layout">
+
+            <section class="city-panel">
+                <h2>Мои города</h2>
+
+                <div id="cities" class="cities"></div>
+
+                <form id="city-form" novalidate>
+                    <label for="city-input">Добавить город</label>
+
+                    <div class="search-row">
+                        <div class="search-wrap">
+                            <input
+                                id="city-input"
+                                type="search"
+                                placeholder="Название города"
+                                autocomplete="off"
+                                aria-describedby="city-error"
+                            >
+
+                            <ul id="suggestions"
+                                class="suggestions" hidden>
+                            </ul>
+                        </div>
+
+                        <button type="submit"
+                                class="add"
+                                aria-label="Добавить город">
+                            +
+                        </button>
+                    </div>
+
+                    <p id="city-error" class="error" role="alert"></p>
+                </form>
+
+                <button id="locate"
+                        class="secondary locate"
+                        type="button">
+                    ◎ Моё местоположение
+                </button>
+
+                <p id="location-message" class="muted" role="status"></p>
+            </section>
+
+            <section class="weather">
+
+                <div class="section-heading">
+                    <h1>Погода</h1>
+                    <p id="updated" class="muted"></p>
+                </div>
+
+                <p id="status" class="status" role="status">
+                    Выберите город, чтобы увидеть прогноз.
+                </p>
+
+                <div id="weather-content" hidden>
+
+                    <article class="current">
+
+                        <div class="current-copy">
+                            <p class="now">Сейчас</p>
+                            <h2 id="place"></h2>
+                            <div id="temperature" class="temperature"></div>
+                            <p id="condition"></p>
+                        </div>
+
+                        <div id="weather-icon"
+                             class="weather-icon"
+                             aria-hidden="true">
+                        </div>
+
+                        <dl class="details">
+                            <div>
+                                <dt>Ощущается</dt>
+                                <dd id="feels"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Влажность</dt>
+                                <dd id="humidity"></dd>
+                            </div>
+
+                            <div>
+                                <dt>Ветер</dt>
+                                <dd id="wind"></dd>
+                            </div>
+                        </dl>
+
+                    </article>
+
+                    <h2 class="forecast-heading">Ближайшие дни</h2>
+
+                    <div id="forecast" class="forecast"></div>
+
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            Данные о погоде:
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open-Meteo
+            </a>
+        </footer>
+    </main>
+
+</body>
+</html>
